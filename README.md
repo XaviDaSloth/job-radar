@@ -1,4 +1,5 @@
 # Job Radar
+<img width="1536" height="1024" alt="1" src="https://github.com/user-attachments/assets/ebd27ee9-624a-4bd2-bfaf-33232d184686" />
 
 Job Radar is a small job-search automation project. An n8n workflow collects
 remote job listings, scores them with an LLM, stores the results in Airtable,
