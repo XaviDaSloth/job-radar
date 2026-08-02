@@ -1,0 +1,388 @@
+:root {
+  --bg: #f7fafc;
+  --surface: #ffffff;
+  --surface-soft: #eef6f7;
+  --border: #d9e4e8;
+  --text: #14212b;
+  --muted: #647684;
+  --accent: #0f8b8d;
+  --accent-strong: #0a6466;
+  --accent-soft: #dff3f2;
+  --warm: #f26b4f;
+  --warm-soft: #fff0ea;
+  --shadow: 0 18px 45px rgba(25, 47, 58, 0.1);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background:
+    linear-gradient(180deg, #e7f5f4 0, rgba(231, 245, 244, 0) 360px),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 44px 24px 88px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--accent-strong);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 580px;
+  margin: 14px 0 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stats > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(25, 47, 58, 0.06);
+  padding: 18px 20px;
+}
+
+.stat-num {
+  color: var(--accent-strong);
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.tab span {
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sort-control {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+}
+
+.sort-control select {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0 34px 0 12px;
+}
+
+.list {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: #a9c9cc;
+  transform: translateY(-1px);
+}
+
+.card-top {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.job-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 5px;
+}
+
+.job-company {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.score {
+  background: var(--accent-soft);
+  border: 1px solid #bfe4e1;
+  border-radius: 8px;
+  color: var(--accent-strong);
+  flex: 0 0 92px;
+  padding: 10px;
+  text-align: center;
+}
+
+.score strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.score span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.meta span {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: #405360;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.meta .match-chip {
+  background: var(--warm-soft);
+  border-color: #ffd0c1;
+  color: #b7442f;
+}
+
+.reason {
+  color: #405360;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 14px 0 0;
+}
+
+.job-link {
+  color: var(--accent-strong);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
+.job-link:hover {
+  color: var(--warm);
+}
+
+.pagination {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.pagination p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.pagination div {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.pagination button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent-strong);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  min-height: 38px;
+  padding: 0 12px;
+}
+
+.pagination button:disabled {
+  color: #a5b2ba;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.empty,
+.error {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.error {
+  border-color: #ffd0c1;
+  color: #b7442f;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding: 32px 16px 64px;
+  }
+
+  .header,
+  .toolbar,
+  .card-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs,
+  .sort-control,
+  .sort-control select {
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .sort-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .score {
+    flex-basis: auto;
+    text-align: left;
+  }
+
+  .pagination,
+  .pagination div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pagination button {
+    width: 100%;
+  }
+}

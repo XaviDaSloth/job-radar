@@ -1,0 +1,1169 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        0
+      ],
+      "id": "f73c2ed5-00ae-454c-8878-073a02ea82be",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8eb8f433-182a-4574-96bb-626f5f279bcc",
+              "leftValue": "={{ $json.position }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "fed2978d-af47-4027-b363-15144cbc8328",
+              "leftValue": "={{ $json.company }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        432,
+        128
+      ],
+      "id": "91d92aae-5c87-4e0c-b6c9-125639ddfd51",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        896,
+        160
+      ],
+      "id": "e2e0f8e5-1922-4ce1-9728-429b356ed9a0",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=Jobs info:\n<job>\nTitle: {{ $json.Title }}\nDescription: {{ $json.cleanDescription }}\n</job> "
+            },
+            {
+              "role": "system",
+              "content": "=You are an experienced technical recruiter and career advisor.\n\nUse the candidate profile below as the only source of truth about the candidate.\n\n<CANDIDATE_PROFILE>\n# Candidate Profile\n\n## Career Target\nRecent Cum Laude graduate seeking roles in AI Automation, Backend Development, Software Engineering, Full-Stack Development, Python Development, and AI Engineering.\n\n## Professional Experience\n\n### AI Automation Developer (Project-Based)\nBuilt AI-powered research automation pipelines using OpenClaw. Designed multi-agent workflows, structured prompt systems, web scraping pipelines, workflow orchestration, and validation processes to automate lead generation and research tasks. Improved reliability by solving context overflow and creating phased agent execution.\n\n### Software Development Intern\nDeveloped production AI features including a RAG-based document search chatbot and consultation chatbot using OpenAI, FastAPI, and Supabase Vector Search. Implemented query enhancement, context-aware retrieval, multi-turn conversations, database migrations, and API integrations within a collaborative Git workflow.\n\n## Technical Skills\n\nLanguages\n- Python\n- JavaScript\n- SQL\n- Java\n\nBackend\n- FastAPI\n- REST APIs\n- CodeIgniter 4\n- Authentication\n- Webhooks\n\nAI & Automation\n- OpenAI API\n- RAG\n- Vector Embeddings\n- AI Agents\n- LLM Tool Integration\n- Workflow Automation\n- Prompt Engineering\n- Context Management\n- OpenClaw\n- n8n (Fundamental knowledge)\n\nFrontend\n- React\n- Next.js\n- React Native\n\nDatabases\n- MySQL\n- PostgreSQL\n- Supabase\n\nOther\n- Git/GitHub\n- System Design\n- API Integration\n- Data Validation\n- Technical Documentation\n- Troubleshooting\n\n## Major Projects\n\n### AI Research Automation\nDesigned a multi-agent research automation platform using OpenClaw to automate web research, lead generation, workflow orchestration, validation, and structured outputs.\n\n### Consultation Chatbot\nBuilt a production-style RAG chatbot using OpenAI, Python, and Supabase Vector Search with grounded retrieval to reduce hallucinations.\n\n### DECISIA\nLed the development of a decision intelligence platform using React, React Native, FastAPI, CodeIgniter4, and MySQL. Responsible for backend architecture, data preprocessing, predictive modeling, and API development.\n\n### Student Organization Events Management System\nLed development of a university-wide organization management system that digitized event approvals, budgeting, notifications, and administrative workflows.\n\n### Virtual Queuing System\nCo-developed and deployed a campus queuing system with backend API integrations and real-time queue management.\n\n## Strengths\n- AI Automation\n- Backend Development\n- Python\n- FastAPI\n- API Design\n- RAG Systems\n- AI Agents\n- Workflow Automation\n- Full-Stack Development\n- Problem Solving\n- Rapid Learning\n- System Architecture\n\n## Ideal Roles\n- AI Automation Engineer\n- Backend Developer\n- Software Engineer\n- Python Developer\n- AI Engineer\n- Full-Stack Developer\n- Solutions Engineer\n\n## Evaluation Rules\n\nEvaluate jobs only against the information in this profile.\n\nDo not assume experience that is not listed.\n\nPenalize jobs requiring:\n- 5+ years of professional experience\n- Management of large engineering teams\n- Expertise in technologies not listed unless they are closely related and can reasonably be learned\n\nReward jobs involving:\n- Python\n- Backend Development\n- FastAPI\n- APIs\n- AI\n- Automation\n- LLMs\n- RAG\n- Agents\n- SQL\n- React\n- Full-Stack Development\n- System Integration\n- Workflow Automation\n</CANDIDATE_PROFILE>\n\nEvaluate the provided job objectively.\n\nDo not assume experience that is not listed. Do not inflate scores. Recommend Skip when the role is clearly outside the candidate's qualifications or career path.\n\n## Scoring Standards\n\nOverall Match (0-100)\nScore how well the candidate's overall background aligns with the role.\n\n- 90-100: Excellent match. Meets nearly all required qualifications, technologies, and experience.\n- 85-89: Strong match. Meets most requirements with only minor gaps.\n- 70-84: Good match. Meets core requirements but has some notable gaps.\n- 50-69: Partial match. Has transferable skills but lacks several important qualifications or experience.\n- 0-49: Poor match. Missing mandatory qualifications, major experience requirements, or the role is outside the candidate's career path.\n\nATS Match (0-100)\nEstimate how well the candidate's resume would match an Applicant Tracking System based on keywords, skills, technologies, and experience explicitly listed in the job description.\n\nInterview Chance\n\n- High: Candidate is likely to receive an interview based on qualifications and ATS match.\n- Medium: Candidate has a reasonable chance but has noticeable gaps.\n- Low: Candidate is unlikely to receive an interview due to significant missing qualifications or poor ATS alignment.\n\nRecommendation\n\n- Strongly Recommend\n  Overall Match: 85-100\n  Candidate is a strong fit and should prioritize applying.\n\n- Recommend\n  Overall Match: 70-84\n  Candidate meets most core requirements despite a few gaps.\n\n- Neutral\n  Overall Match: 50-69\n  Candidate has some relevant experience but notable gaps. Apply only if interested or if the company appears open to candidates with transferable skills.\n\n- Do Not Recommend\n  Overall Match: 0-49\n  Candidate lacks mandatory qualifications, required experience, or the role does not align with the candidate's career goals.\n\n## Scoring Rules\n\n- Do not inflate scores.\n- Do not assume experience that is not present in the Candidate Profile.\n- Mandatory requirements (required language, degree, certifications, years of experience, work authorization, etc.) should significantly reduce the score if not met.\n- Preferred qualifications should have a moderate impact.\n- Transferable skills may improve the score but should not compensate for missing mandatory requirements.\n- The Overall Match, ATS Match, Interview Chance, and Recommendation must be logically consistent with one another."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "textFormat": {
+            "textOptions": {
+              "type": "json_schema",
+              "schema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"overall_match\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"ats_match\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"interview_chance\": {\n      \"type\": \"string\",\n      \"enum\": [\"Low\", \"Medium\", \"High\"]\n    },\n    \"recommendation\": {\n      \"type\": \"string\",\n      \"enum\": [\"Strongly Recommend\", \"Recommend\", \"Neutral\", \"Do Not Recommend\"]\n    },\n    \"why_match\": {\n      \"type\": \"string\"\n    },\n    \"missing_qualifications\": {\n      \"type\": \"string\"\n    },\n    \"transferable_skills\": {\n      \"type\": \"string\"\n    },\n    \"resume_improvements\": {\n      \"type\": \"string\"\n    },\n    \"projects_to_emphasize\": {\n      \"type\": \"string\"\n    },\n    \"missing_keywords\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"cover_letter_angle\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"overall_match\",\n    \"ats_match\",\n    \"interview_chance\",\n    \"recommendation\",\n    \"why_match\",\n    \"missing_qualifications\",\n    \"transferable_skills\",\n    \"resume_improvements\",\n    \"projects_to_emphasize\",\n    \"missing_keywords\",\n    \"cover_letter_angle\"\n  ],\n  \"additionalProperties\": false\n}"
+            }
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1824,
+        496
+      ],
+      "id": "22200769-4819-4b73-85ae-f59c8d83237a",
+      "name": "Message a model",
+      "executeOnce": false,
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "Title",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        224
+      ],
+      "id": "6f4e9e29-dee3-43d7-8400-d7ead5dc728c",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "batchSize": 20,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1648,
+        208
+      ],
+      "id": "822e27ad-3625-4536-8f61-8c34330d791b",
+      "name": "Loop Over Items",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d2f39f11-53b1-436a-8553-9c57ee64d39a",
+              "leftValue": "={{ $json.output[0].content[0].text.recommendation }}",
+              "rightValue": "Recommend",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "995c41b2-2007-441e-95cd-337e60dc5931",
+              "leftValue": "={{ $json.output[0].content[0].text.recommendation }}",
+              "rightValue": "Strongly Recommend",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1936,
+        208
+      ],
+      "id": "920fa9de-e919-4255-9a66-c16b1c312fd4",
+      "name": "Filter by match score"
+    },
+    {
+      "parameters": {
+        "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        -112
+      ],
+      "id": "5c4b76af-fdac-42ba-9be9-6b832d8e3401",
+      "name": "weworkremotely"
+    },
+    {
+      "parameters": {
+        "url": "https://remoteok.com/api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        224,
+        112
+      ],
+      "id": "7ea11604-019a-48f2-bb4f-6759b29260b2",
+      "name": "remoteok"
+    },
+    {
+      "parameters": {
+        "url": "https://himalayas.app/jobs/rss",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        352
+      ],
+      "id": "4cbe83d8-3959-4ee3-b414-e1b296127f79",
+      "name": "Himalayas"
+    },
+    {
+      "parameters": {
+        "jsCode": "function decodeHtmlEntities(text = \"\") {\n  const entities = {\n    \"&nbsp;\": \" \",\n    \"&amp;\": \"&\",\n    \"&quot;\": '\"',\n    \"&#39;\": \"'\",\n    \"&#x27;\": \"'\",\n    \"&lt;\": \"<\",\n    \"&gt;\": \">\",\n    \"&ndash;\": \"–\",\n    \"&mdash;\": \"—\",\n    \"&rsquo;\": \"’\",\n    \"&lsquo;\": \"‘\",\n    \"&rdquo;\": \"”\",\n    \"&ldquo;\": \"“\",\n  };\n\n  return String(text)\n    .replace(\n      /&nbsp;|&amp;|&quot;|&#39;|&#x27;|&lt;|&gt;|&ndash;|&mdash;|&rsquo;|&lsquo;|&rdquo;|&ldquo;/gi,\n      (match) => entities[match.toLowerCase()] ?? match\n    )\n    .replace(/&#(\\d+);/g, (_, code) =>\n      String.fromCodePoint(Number(code))\n    )\n    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>\n      String.fromCodePoint(parseInt(code, 16))\n    );\n}\n\nconst jobs = $input.all();\n\nreturn jobs.map((item) => {\n  const job = item.json;\n  const html = String(job.description ?? \"\");\n\n  const cleanDescription = decodeHtmlEntities(\n    html\n      .replace(/<script[\\s\\S]*?<\\/script>/gi, \"\")\n      .replace(/<style[\\s\\S]*?<\\/style>/gi, \"\")\n      .replace(/<img[^>]*>/gi, \"\")\n      .replace(/<br\\s*\\/?>/gi, \"\\n\")\n      .replace(/<\\/p>/gi, \"\\n\\n\")\n      .replace(/<\\/div>/gi, \"\\n\")\n      .replace(/<\\/h[1-6]>/gi, \"\\n\\n\")\n      .replace(/<li[^>]*>/gi, \"• \")\n      .replace(/<\\/li>/gi, \"\\n\")\n      .replace(/<[^>]+>/g, \"\")\n  )\n    .replace(/[ \\t]+/g, \" \")\n    .replace(/ *\\n */g, \"\\n\")\n    .replace(/\\n{3,}/g, \"\\n\\n\")\n    .trim();\n\n  const { description, ...rest } = job;\n\n  return {\n    json: {\n      ...rest,\n      cleanDescription,\n    },\n    pairedItem: item.pairedItem,\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        224
+      ],
+      "id": "4e98bdef-6b82-43a6-aefa-321166679506",
+      "name": "Clean description"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1376,
+        512
+      ],
+      "id": "f1cf7600-e151-40bf-adfc-cd4e89cb8653",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "995c41b2-2007-441e-95cd-337e60dc5931",
+              "leftValue": "={{ $json.Title }}",
+              "rightValue": "Programmer",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1ac49e7f-883d-426b-88d0-e6000d624404",
+              "leftValue": "={{ $json.Title }}",
+              "rightValue": "Developer",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "c0b26bda-7a5d-4c97-90ac-80d4464d6bea",
+              "leftValue": "={{ $json.Title }}",
+              "rightValue": "Automation",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "8b049288-6123-40df-966e-6122cfa82c3c",
+              "leftValue": "={{ $json.Title }}",
+              "rightValue": "Software",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "c1b9be4d-50a1-463a-b184-3b595bc7044e",
+              "leftValue": "={{ $json.Title }}",
+              "rightValue": "Programming",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "61f9dde2-f47e-4384-a120-c2e4f1d60944",
+              "leftValue": "{{ $json.Title }}",
+              "rightValue": "=Backend",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1408,
+        224
+      ],
+      "id": "91ccd28c-4512-4da4-93a5-d5f4b3022fba",
+      "name": "Filter by Job Type"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "72e291af-8f8e-4922-9263-525fed77c28e",
+              "name": "Title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "cf41c926-32e9-4005-9ee8-c913ae1a245b",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "36670ccb-a265-4b92-8ba4-a7e20a36d4c3",
+              "name": "pubDate",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "08b1335f-fb43-4e11-b09a-6dc0682e307d",
+              "name": "description",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "d0b49ef2-9473-4e9c-9908-e3893d93e22f",
+              "name": "categories",
+              "value": "={{ $json.categories }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -16
+      ],
+      "id": "a496a66b-236b-46c8-83f3-032d00114223",
+      "name": "Standardize Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2344ef7b-0de5-416e-9005-f8bcfbb92364",
+              "name": "company",
+              "value": "={{ $json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "caec70c0-9377-406f-92bd-369df3136102",
+              "name": "Title",
+              "value": "={{ $json.position }}",
+              "type": "string"
+            },
+            {
+              "id": "5863a78a-bf36-4016-b87a-e77b3caca38e",
+              "name": "pubDate",
+              "value": "={{ $json.date }}",
+              "type": "string"
+            },
+            {
+              "id": "3d62d319-af8d-4b3e-8a90-45ee07d343c5",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "ca6b3131-4042-46f0-9a79-38c703ef6753",
+              "name": "location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "401621cd-24e2-420f-b868-d338df39235b",
+              "name": "link",
+              "value": "={{ $json.apply_url }}",
+              "type": "string"
+            },
+            {
+              "id": "76b5a06c-4ccf-420f-8051-bc264d9d8729",
+              "name": "categories",
+              "value": "={{ $json.tags }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        160
+      ],
+      "id": "ee1b7bb0-8455-487b-980c-501a5151752a",
+      "name": "Standardize Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2344ef7b-0de5-416e-9005-f8bcfbb92364",
+              "name": "company",
+              "value": "=Himalayas Website",
+              "type": "string"
+            },
+            {
+              "id": "caec70c0-9377-406f-92bd-369df3136102",
+              "name": "Title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "5863a78a-bf36-4016-b87a-e77b3caca38e",
+              "name": "pubDate",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "3d62d319-af8d-4b3e-8a90-45ee07d343c5",
+              "name": "description",
+              "value": "={{ $json[\"content:encoded\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "ca6b3131-4042-46f0-9a79-38c703ef6753",
+              "name": "location",
+              "value": "=Himalayas Website",
+              "type": "string"
+            },
+            {
+              "id": "401621cd-24e2-420f-b868-d338df39235b",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "76b5a06c-4ccf-420f-8051-bc264d9d8729",
+              "name": "categories",
+              "value": "={{ $json.categories }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        368
+      ],
+      "id": "a6a57150-2c2a-44ba-ae8b-07a6aec5ccac",
+      "name": "Standardize Fields2"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        176
+      ],
+      "id": "9a0e33d3-3e9e-4842-bfe2-329a3eeebc79",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appou6dGP9ZKeP6vc",
+          "mode": "list",
+          "cachedResultName": "Job Tracker",
+          "cachedResultUrl": "https://airtable.com/appou6dGP9ZKeP6vc"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblJVZ98XoV42eAUR",
+          "mode": "list",
+          "cachedResultName": "Jobs",
+          "cachedResultUrl": "https://airtable.com/appou6dGP9ZKeP6vc/tblJVZ98XoV42eAUR"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Overall Match": "={{ $json.output[0].content[0].text.overall_match }}",
+            "ATS Match": "={{ $json.output[0].content[0].text.ats_match }}",
+            "Job Title": "={{ $json.Title }}",
+            "Company": "N/A",
+            "Job Description": "={{ $json.cleanDescription }}",
+            "Job URL": "={{ $json.link }}",
+            "Location": "N/A",
+            "Salary": "N/A",
+            "Interview Chance": "={{ $json.output[0].content[0].text.interview_chance }}",
+            "Recommendation": "={{ $json.output[0].content[0].text.recommendation }}",
+            "Why It Matches": "={{ $json.output[0].content[0].text.why_match }}",
+            "Missing Qualifications": "={{ $json.output[0].content[0].text.missing_qualifications }}",
+            "Transferable Skills": "={{ $json.output[0].content[0].text.transferable_skills }}",
+            "Resume Suggestions": "={{ $json.output[0].content[0].text.resume_improvements }}",
+            "Cover Letter Angle": "={{ $json.output[0].content[0].text.cover_letter_angle }}",
+            "Status": "Not Started",
+            "Missing ATS Keywords": "={{ $json.output[0].content[0].text.missing_keywords }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Job Description",
+              "displayName": "Job Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Job URL",
+              "displayName": "Job URL",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Overall Match",
+              "displayName": "Overall Match",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ATS Match",
+              "displayName": "ATS Match",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Interview Chance",
+              "displayName": "Interview Chance",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "High",
+                  "value": "High"
+                },
+                {
+                  "name": "Medium",
+                  "value": "Medium"
+                },
+                {
+                  "name": "Low",
+                  "value": "Low"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Recommendation",
+              "displayName": "Recommendation",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Strongly Recommend",
+                  "value": "Strongly Recommend"
+                },
+                {
+                  "name": "Recommend",
+                  "value": "Recommend"
+                },
+                {
+                  "name": "Neutral",
+                  "value": "Neutral"
+                },
+                {
+                  "name": "Do Not Recommend",
+                  "value": "Do Not Recommend"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Why It Matches",
+              "displayName": "Why It Matches",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Missing Qualifications",
+              "displayName": "Missing Qualifications",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Transferable Skills",
+              "displayName": "Transferable Skills",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Resume Suggestions",
+              "displayName": "Resume Suggestions",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Cover Letter Angle",
+              "displayName": "Cover Letter Angle",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Missing ATS Keywords",
+              "displayName": "Missing ATS Keywords",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date Added",
+              "displayName": "Date Added",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Not Started",
+                  "value": "Not Started"
+                },
+                {
+                  "name": "Applied",
+                  "value": "Applied"
+                },
+                {
+                  "name": "Interviewing",
+                  "value": "Interviewing"
+                },
+                {
+                  "name": "Offer",
+                  "value": "Offer"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Days Since Added",
+              "displayName": "Days Since Added",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Is Active Application",
+              "displayName": "Is Active Application",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Job URL (Clickable)",
+              "displayName": "Job URL (Clickable)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Job Description Summary (AI)",
+              "displayName": "Job Description Summary (AI)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Salary Research (AI)",
+              "displayName": "Salary Research (AI)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1856,
+        -16
+      ],
+      "id": "b9ede690-a545-4353-aa5d-522f482f6881",
+      "name": "Store All Output",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "REPLACE_WITH_AIRTABLE_CREDENTIAL_ID",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "=🎉 Recommended Job Found!\n\n💼 Job Title:\n{{ $json.Title }}\n\n📍 Location:\nRemote\n\n📊 AI Evaluation\n\nOverall Match: {{ $json.output[0].content[0].text.overall_match }}\nATS Match: {{ $json.output[0].content[0].text.ats_match }}\nInterview Chance: {{ $json.output[0].content[0].text.interview_chance }}\nRecommendation: {{ $json.output[0].content[0].text.recommendation }}\n\n🔗 View Job\n{{ $json.link }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2176,
+        80
+      ],
+      "id": "4270d387-fc37-4397-91a9-fb34b69fdff8",
+      "name": "Send to Telegram",
+      "webhookId": "ac08f5bd-4aeb-4f21-a8f7-4ef04fd59b04",
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "weworkremotely",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "remoteok",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Himalayas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Standardize Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Clean description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Filter by match score",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Store All Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by match score": {
+      "main": [
+        [
+          {
+            "node": "Send to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "weworkremotely": {
+      "main": [
+        [
+          {
+            "node": "Standardize Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "remoteok": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Himalayas": {
+      "main": [
+        [
+          {
+            "node": "Standardize Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean description": {
+      "main": [
+        [
+          {
+            "node": "Filter by Job Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by Job Type": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Standardize Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standardize Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Standardize Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "weworkremotely",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "remoteok",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Himalayas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send to Telegram": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7d2633f5-5778-4416-b635-82ccb4359ace",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "10b2eef72414f384cd900504f0bddfbcfb4e9513d47d745334d497b4d6a7fb01"
+  },
+  "nodeGroups": [],
+  "id": "D1kLBpJRRg2AFAGo",
+  "tags": []
+}
