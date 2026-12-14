@@ -1,9 +1,13 @@
 # Job Radar
 <img width="1536" height="1024" alt="1" src="https://github.com/user-attachments/assets/ebd27ee9-624a-4bd2-bfaf-33232d184686" />
 
-Job Radar is a small job-search automation project. An n8n workflow collects
-remote job listings, scores them with an LLM, stores the results in Airtable,
-and a Next.js dashboard displays the scanned jobs.
+Job Radar is a job-search workflow for n8n. It collects remote listings from
+We Work Remotely, Remote OK, Himalayas, and Remotive, scores new jobs against a
+candidate profile, saves the results in Google Sheets, and sends eligible
+recommendations to Telegram. The schedule runs every six hours when published.
+
+The repository also includes a Next.js dashboard for Airtable data. The
+Google Sheets workflow and the Airtable dashboard use separate data sources.
 
 ## What is included
 
@@ -19,18 +23,18 @@ This repository is safe to publish only if real credentials are kept out of Git.
 Do not commit:
 
 - `.env.local`
+- Google OAuth client secrets and private spreadsheet IDs
 - Airtable personal access tokens
 - OpenAI or Groq API keys
-- Telegram bot tokens
+- Telegram bot tokens or private chat IDs
 - private n8n credential exports
 
-The included workflow uses placeholder credential IDs such as
-`REPLACE_WITH_OPENAI_CREDENTIAL_ID`. After importing the workflow into n8n,
-select your own credentials in the n8n UI.
+The workflow export omits saved credentials, spreadsheet IDs, and the real
+Telegram chat ID. Select your own credentials after importing it into n8n.
 
 If you accidentally committed a real token, revoke it and create a new one.
 
-## Airtable setup
+## Airtable dashboard setup
 
 The dashboard expects an Airtable table with these fields:
 
@@ -90,15 +94,28 @@ http://localhost:3000
 
 ## Importing the n8n workflow
 
-1. Open n8n.
-2. Import `n8n-jobsearch-workflow.json`.
-3. Replace placeholder credentials in the imported nodes:
-   - OpenAI account
-   - Airtable Personal Access Token account
-   - Telegram account
-4. Replace `REPLACE_WITH_TELEGRAM_CHAT_ID` with your own Telegram chat ID.
-5. Review the candidate profile and job-scoring prompt before activating.
-6. Run the workflow manually once, then activate it when the output looks right.
+1. Import `n8n-jobsearch-workflow.json` in n8n.
+2. Create a Google spreadsheet for your tracker. Name its first tab `Jobs`
+   and paste the tab-separated headers below into cell `A1`.
+3. Connect a Google Sheets OAuth2 credential in **Read Existing Job Keys** and
+   **Save Jobs to Google Sheets**. Select the same spreadsheet and tab in both.
+   In the save node, keep **Map Automatically** and match on `Job Key`.
+4. Select your OpenAI credential in **Message a model**.
+5. Select your Telegram credential in **Send to Telegram** and replace
+   `REPLACE_WITH_TELEGRAM_CHAT_ID` with your chat ID.
+6. Fill in the candidate profile template in **Message a model**. In
+   **Prepare New Jobs**, set your country and numeric UTC offset (for example,
+   `8` means UTC+8). Set the workflow timezone in **Settings**. The export uses UTC.
+7. Run the workflow manually and verify that it saves new listings to Sheets.
+   Eligible jobs rated **Recommend** or **Strongly Recommend** trigger Telegram.
+   Publish the workflow when you’re ready for scheduled runs.
+
+```tsv
+Job Key	Job Title	Company	Location	Eligibility	Source	Job URL	Published Date	Date Added	Salary	Overall Match	ATS Match	Interview Chance	Recommendation	Why It Matches	Missing Qualifications	Transferable Skills	Resume Suggestions	Projects to Emphasize	Missing ATS Keywords	Cover Letter Angle	Job Description	Status
+```
+
+- [Google Sheets OAuth setup in n8n](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/)
+- [Telegram bot credentials in n8n](https://docs.n8n.io/integrations/builtin/credentials/telegram/)
 
 ## Dashboard features
 
@@ -118,5 +135,5 @@ npm run start
 
 ## Notes
 
-The n8n workflow contains the candidate profile and scoring prompt. Treat that as
-public information if you publish this repository.
+The workflow export contains an editable candidate profile template. Keep your
+filled-in profile in your own n8n instance.
