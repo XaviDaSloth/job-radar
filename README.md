@@ -1,6 +1,6 @@
 # Job Radar
 
-<img width="1536" height="1024" alt="Job Radar project overview" src="https://github.com/user-attachments/assets/ebd27ee9-624a-4bd2-bfaf-33232d184686" />
+<img width="1672" height="941" alt="Job Radar cover showing the n8n workflow, Google Sheets tracker, and dashboard" src="./assets/job-radar-cover.webp" />
 
 Job Radar is a personal job-search system that finds listings, checks how well they match your experience, and keeps them in one private Google Sheets tracker. It sends Telegram alerts for strong, location-eligible matches. You review the leads and submit your own applications.
 
