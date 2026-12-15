@@ -11,22 +11,27 @@ Job Radar finds job listings, scores them against your candidate profile, and ke
 3. **Score and save.** OpenAI evaluates fit and location eligibility. n8n adds or updates rows in Google Sheets using `Job Key`.
 4. **Send alerts.** Eligible jobs rated **Recommend** or **Strongly Recommend** go to Telegram. Once published, the workflow runs every six hours.
 
-## Set up the n8n workflow
+## Google Sheets setup
 
-### 1. Import the workflow and create your tracker
-
-- Import [`n8n-jobsearch-workflow.json`](./n8n-jobsearch-workflow.json) into n8n.
-- Create a private Google spreadsheet named **Job Radar**. Name its first tab **Jobs** and paste these tab-separated headers into cell `A1`.
+Google Sheets stores the jobs, match scores, eligibility, and application status. Create a private spreadsheet named **Job Radar** and name its first tab **Jobs**. Paste the tab-separated header row below into cell `A1`. Each header should occupy its own cell from `A1` to `W1`.
 
 ```tsv
 Job Key	Job Title	Company	Location	Eligibility	Source	Job URL	Published Date	Date Added	Salary	Overall Match	ATS Match	Interview Chance	Recommendation	Why It Matches	Missing Qualifications	Transferable Skills	Resume Suggestions	Projects to Emphasize	Missing ATS Keywords	Cover Letter Angle	Job Description	Status
 ```
 
-### 2. Connect your accounts
+## Set up the n8n workflow
+
+### 1. Import and connect Google Sheets
+
+1. Import [`n8n-jobsearch-workflow.json`](./n8n-jobsearch-workflow.json) into n8n.
+2. Create a **Google Sheets OAuth2** credential. If you self-host n8n, enable the **Google Sheets API** and **Google Drive API** in Google Cloud. Register the exact OAuth redirect URL shown in n8n, then sign in with the Google account that can edit the tracker. [Google OAuth setup](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/)
+3. In **Read Existing Job Keys** and **Save Jobs to Google Sheets**, select the same credential, spreadsheet, and tab. In the save node, keep **Append or Update Row**, select **Map Automatically**, and set **Column to Match On** to `Job Key`.
+4. Test **Read Existing Job Keys**. A new sheet with only headers can return no rows.
+
+### 2. Connect OpenAI and Telegram
 
 | Service | Where to configure it |
 | --- | --- |
-| Google Sheets | In **Read Existing Job Keys** and **Save Jobs to Google Sheets**, select the same spreadsheet, tab, and OAuth2 credential. Keep **Map Automatically** and match on `Job Key` in the save node. If you self-host n8n, enable the Google Sheets and Google Drive APIs and copy the exact OAuth redirect URL from n8n. [Google OAuth setup](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/) |
 | OpenAI | Select your OpenAI credential in **Message a model**. Fill in the candidate profile template in the system message. |
 | Telegram | Create a bot with **@BotFather**, start a chat with it, and connect the bot token in **Send to Telegram**. Replace `REPLACE_WITH_TELEGRAM_CHAT_ID` with the numeric chat ID. [Telegram setup](https://docs.n8n.io/integrations/builtin/credentials/telegram/) |
 
