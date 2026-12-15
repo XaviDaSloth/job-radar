@@ -1,5 +1,7 @@
 # Job Radar
 
+<img width="1536" height="1024" alt="Job Radar project overview" src="https://github.com/user-attachments/assets/ebd27ee9-624a-4bd2-bfaf-33232d184686" />
+
 Job Radar is a personal job-search system that finds listings, checks how well they match your experience, and keeps them in one private Google Sheets tracker. It sends Telegram alerts for strong, location-eligible matches. You review the leads and submit your own applications.
 
 **Start here** · [How it works](#how-it-works) · [Google Sheets setup](#google-sheets-setup) · [n8n setup](#set-up-the-n8n-workflow) · [Résumé and email leads](#add-résumé-and-email-leads) · [Dashboard](#optional-dashboard)
@@ -108,10 +110,3 @@ The Google Sheets dashboard is a separate Next.js build. It includes **Matches**
 ## Keep setup data private
 
 Keep your résumé, tracker, and filled-in candidate profile private. Store credentials in n8n or local environment files. Keep `.env.local`, service account keys, credential exports, spreadsheet IDs, bot tokens, and chat IDs out of Git. Add authentication before exposing the dashboard beyond localhost.
-
-<details>
-<summary>Project overview image</summary>
-
-<img width="1536" height="1024" alt="Job Radar project overview" src="https://github.com/user-attachments/assets/ebd27ee9-624a-4bd2-bfaf-33232d184686" />
-
-</details>
